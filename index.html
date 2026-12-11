@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yutong Li — Marketing &amp; Analytics</title>
+<meta name="description" content="Yutong Li — MSc Marketing candidate at HKU Business School. Finance and Marketing graduate from the University of Melbourne. Digital marketing, consumer insight and business analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF7;
+    --paper-2:#F4F2EC;
+    --ink:#1A1A17;
+    --ink-soft:#4A4A44;
+    --ink-mute:#8A8A82;
+    --rule:#E2DFD6;
+    --accent:#B4552D;
+    --accent-soft:#F0E3DA;
+    --serif:'Newsreader', Georgia, 'Songti SC', serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    --rail: 400px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth; -webkit-font-smoothing:antialiased;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    font-weight:300;
+  }
+
+  ::selection{background:var(--accent-soft); color:var(--ink)}
+
+  /* ---------- LAYOUT ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns:var(--rail) 1fr;
+    min-height:100vh;
+    max-width:1440px;
+    margin:0 auto;
+  }
+
+  /* ---------- LEFT RAIL ---------- */
+  .rail{
+    position:sticky;
+    top:0;
+    align-self:start;
+    height:100vh;
+    padding:56px 44px 40px;
+    border-right:1px solid var(--rule);
+    display:flex;
+    flex-direction:column;
+    background:var(--paper);
+  }
+
+  .portrait{
+    width:104px;
+    height:104px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 28%, #EDE7DC 0%, #DCD4C4 58%, #C9BEAB 100%);
+    border:1px solid var(--rule);
+    display:grid;
+    place-items:center;
+    margin-bottom:28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .portrait::after{
+    content:'YL';
+    font-family:var(--serif);
+    font-size:30px;
+    font-weight:400;
+    color:#8E8474;
+    letter-spacing:.04em;
+  }
+
+  .name{
+    font-family:var(--serif);
+    font-size:42px;
+    line-height:1.02;
+    font-weight:400;
+    letter-spacing:-0.02em;
+    margin-bottom:14px;
+  }
+  .name span{display:block}
+  .name .given{
+    font-style:italic;
+    font-weight:300;
+    color:var(--ink-soft);
+  }
+
+  .role{
+    font-size:12.5px;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:500;
+    margin-bottom:20px;
+  }
+
+  .blurb{
+    font-size:14px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:30ch;
+    margin-bottom:32px;
+  }
+
+  .nav{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    margin-bottom:36px;
+    border-top:1px solid var(--rule);
+    padding-top:20px;
+  }
+  .nav a{
+    font-size:13px;
+    color:var(--ink-mute);
+    text-decoration:none;
+    padding:7px 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:color .2s ease;
+  }
+  .nav a .num{
+    font-family:var(--serif);
+    font-size:11px;
+    font-style:italic;
+    color:#BDB9AE;
+    width:16px;
+    transition:color .2s ease;
+  }
+  .nav a:hover, .nav a.active{color:var(--ink)}
+  .nav a:hover .num, .nav a.active .num{color:var(--accent)}
+
+  .rail-foot{margin-top:auto; padding-top:28px}
+
+  .contact{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    font-size:12.5px;
+    margin-bottom:22px;
+  }
+  .contact a{
+    color:var(--ink-soft);
+    text-decoration:none;
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+    transition:color .2s;
+  }
+  .contact a:hover{color:var(--accent)}
+  .contact .k{
+    font-size:10px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#B0ACA1;
+    min-width:52px;
+    flex-shrink:0;
+  }
+
+  .tools-mini{
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+    padding-top:18px;
+    border-top:1px solid var(--rule);
+  }
+  .tools-mini span{
+    font-size:10.5px;
+    letter-spacing:.03em;
+    color:var(--ink-mute);
+    border:1px solid var(--rule);
+    border-radius:100px;
+    padding:3px 9px;
+  }
+
+  /* ---------- RIGHT COLUMN ---------- */
+  .main{padding:0 0 0 0}
+
+  section{
+    padding:76px 72px;
+    border-bottom:1px solid var(--rule);
+    scroll-margin-top:0;
+  }
+  section:last-of-type{border-bottom:none}
+
+  .eyebrow{
+    font-size:10.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    font-weight:500;
+    margin-bottom:26px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--rule);
+  }
+
+  /* --- HERO --- */
+  .hero{padding-top:88px; padding-bottom:72px}
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(30px, 3.6vw, 46px);
+    line-height:1.18;
+    font-weight:300;
+    letter-spacing:-0.02em;
+    max-width:22ch;
+    margin-bottom:24px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--accent);
+  }
+  .hero p{
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:56ch;
+    line-height:1.75;
+  }
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    margin-top:48px;
+  }
+  .stat{
+    background:var(--paper);
+    padding:22px 20px;
+  }
+  .stat .n{
+    font-family:var(--serif);
+    font-size:28px;
+    font-weight:400;
+    line-height:1;
+    letter-spacing:-0.02em;
+    margin-bottom:7px;
+  }
+  .stat .l{
+    font-size:10.5px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    line-height:1.4;
+  }
+
+  /* --- ENTRY (education / experience) --- */
+  .entry{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:28px;
+    padding:30px 0;
+    border-top:1px solid var(--rule);
+  }
+  .entry:first-of-type{border-top:1px solid var(--rule)}
+  .entry:last-of-type{padding-bottom:0}
+
+  .entry .when{
+    font-size:11.5px;
+    letter-spacing:.04em;
+    color:var(--ink-mute);
+    line-height:1.6;
+    padding-top:3px;
+  }
+  .entry .when .place{
+    display:block;
+    color:#B0ACA1;
+    font-size:11px;
+    margin-top:2px;
+  }
+
+  .entry h3{
+    font-family:var(--serif);
+    font-size:20px;
+    font-weight:400;
+    letter-spacing:-0.01em;
+    line-height:1.3;
+    margin-bottom:4px;
+  }
+  .entry .org{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .entry .org b{font-weight:500; color:var(--ink)}
+
+  .entry ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .entry ul li{
+    font-size:14px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    padding-left:16px;
+    position:relative;
+  }
+  .entry ul li::before{
+    content:'—';
+    position:absolute;
+    left:0;
+    color:#C9C5B9;
+  }
+  .entry ul li b{font-weight:500; color:var(--ink)}
+
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:12px;
+  }
+  .tags span{
+    font-size:10.5px;
+    letter-spacing:.03em;
+    color:var(--ink-mute);
+    background:var(--paper-2);
+    border-radius:3px;
+    padding:3px 8px;
+  }
+
+  .gpa{
+    display:inline-flex;
+    align-items:baseline;
+    gap:7px;
+    font-size:12px;
+    color:var(--ink-soft);
+    background:var(--accent-soft);
+    border-radius:3px;
+    padding:4px 10px;
+    margin-bottom:10px;
+  }
+  .gpa b{
+    font-family:var(--serif);
+    font-size:15px;
+    font-weight:500;
+    color:var(--accent);
+  }
+
+  /* --- PROJECT CARDS --- */
+  .project{
+    border-top:1px solid var(--rule);
+    padding:32px 0;
+  }
+  .project:last-of-type{padding-bottom:0}
+  .project-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:20px;
+    margin-bottom:6px;
+  }
+  .project h3{
+    font-family:var(--serif);
+    font-size:21px;
+    font-weight:400;
+    letter-spacing:-0.01em;
+    line-height:1.3;
+  }
+  .project .yr{
+    font-size:11.5px;
+    color:var(--ink-mute);
+    white-space:nowrap;
+  }
+  .project .sub{
+    font-size:12.5px;
+    color:var(--accent);
+    letter-spacing:.02em;
+    margin-bottom:14px;
+  }
+  .project ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .project ul li{
+    font-size:14px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    padding-left:16px;
+    position:relative;
+  }
+  .project ul li::before{
+    content:'—';
+    position:absolute; left:0; color:#C9C5B9;
+  }
+  .project ul li b{font-weight:500; color:var(--ink)}
+
+  .outcome{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .outcome div{
+    background:var(--paper);
+    padding:12px 14px;
+  }
+  .outcome .k{
+    font-size:9.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#B0ACA1;
+    margin-bottom:3px;
+  }
+  .outcome .v{
+    font-size:13px;
+    color:var(--ink);
+    font-weight:400;
+  }
+
+  /* --- ACTIVITIES --- */
+  .act{
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    padding:18px 0;
+    border-top:1px solid var(--rule);
+  }
+  .act:last-of-type{padding-bottom:0}
+  .act .t{font-size:14px; font-weight:500; margin-bottom:3px}
+  .act .d{font-size:13px; color:var(--ink-soft); line-height:1.65; max-width:52ch}
+  .act .w{font-size:11.5px; color:var(--ink-mute); white-space:nowrap; padding-top:2px}
+
+  /* --- SKILLS GRID --- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+  }
+  .skill-cell{background:var(--paper); padding:22px 24px}
+  .skill-cell h4{
+    font-size:10px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    font-weight:500;
+    margin-bottom:12px;
+  }
+  .skill-cell p{font-size:13.5px; line-height:1.9; color:var(--ink-soft)}
+  .skill-cell p b{font-weight:500; color:var(--ink)}
+
+  footer{
+    padding:34px 72px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    font-size:11.5px;
+    color:var(--ink-mute);
+    border-top:1px solid var(--rule);
+  }
+  footer a{color:var(--ink-mute); text-decoration:none; border-bottom:1px solid var(--rule)}
+  footer a:hover{color:var(--accent); border-color:var(--accent-soft)}
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width: 1000px){
+    .shell{grid-template-columns:1fr}
+    .rail{
+      position:static;
+      height:auto;
+      border-right:none;
+      border-bottom:1px solid var(--rule);
+      padding:44px 28px 32px;
+    }
+    .nav{display:none}
+    .rail-foot{margin-top:0}
+    .portrait{width:84px;height:84px;margin-bottom:20px}
+    .portrait::after{font-size:25px}
+    .name{font-size:34px}
+    section{padding:52px 28px}
+    .hero{padding-top:52px}
+    .entry{grid-template-columns:1fr; gap:8px}
+    .entry .when{padding-top:0; display:flex; gap:10px; flex-wrap:wrap; align-items:baseline}
+    .entry .when .place{margin-top:0}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .outcome{grid-template-columns:1fr}
+    .skill-grid{grid-template-columns:1fr}
+    .act{flex-direction:column; gap:4px}
+    footer{padding:28px; flex-direction:column; align-items:flex-start; gap:8px}
+  }
+
+  @media (max-width: 520px){
+    .hero h1{font-size:27px}
+    .name{font-size:30px}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{
+      opacity:0;
+      transform:translateY(14px);
+      animation:rise .7s cubic-bezier(.22,.61,.36,1) forwards;
+    }
+    @keyframes rise{to{opacity:1; transform:none}}
+    section > *{animation-delay:0s}
+  }
+
+  @media print{
+    .rail{position:static; height:auto; border:none}
+    .shell{grid-template-columns:1fr; max-width:none}
+    section{padding:28px 0; page-break-inside:avoid}
+    .nav, .tools-mini{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ LEFT RAIL ============ -->
+  <aside class="rail">
+    <div class="portrait" aria-hidden="true"></div>
+
+    <h1 class="name">
+      <span class="given">Yutong</span>
+      <span>Li</span>
+    </h1>
+    <div class="role">Marketing &amp; Analytics</div>
+
+    <p class="blurb">
+      Finance and marketing graduate turning consumer data into campaigns
+      that actually move. Currently pursuing an MSc in Marketing at HKU.
+    </p>
+
+    <nav class="nav">
+      <a href="#about"><span class="num">01</span> About</a>
+      <a href="#education"><span class="num">02</span> Education</a>
+      <a href="#experience"><span class="num">03</span> Experience</a>
+      <a href="#projects"><span class="num">04</span> Projects</a>
+      <a href="#activities"><span class="num">05</span> Activities</a>
+      <a href="#skills"><span class="num">06</span> Skills</a>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="contact">
+        <a href="mailto:584852271@qq.com"><span class="k">Email</span> 584852271@qq.com</a>
+        <a href="tel:+85257758477"><span class="k">HK</span> +852 5775 8477</a>
+        <a href="tel:+8618979602605"><span class="k">CN</span> +86 189 7960 2605</a>
+      </div>
+      <div class="tools-mini">
+        <span>Python</span><span>SQL</span><span>R</span><span>Stata</span>
+        <span>Tableau</span><span>Bloomberg</span><span>Wind</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ RIGHT COLUMN ============ -->
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div class="eyebrow">Profile</div>
+      <h1>
+        I build marketing strategies that are <em>measured</em>,
+        not guessed.
+      </h1>
+      <p>
+        I started in finance, moved into marketing, and found the interesting
+        part sits between them: understanding why people buy, then proving it
+        with numbers. My work spans platform-algorithm content at NetEase,
+        front-line retail banking at China Merchants Bank, and two
+        High-Distinction strategy projects for LORAJANE and ALDI.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="n">1,000+</div>
+          <div class="l">Likes on top<br>viral posts</div>
+        </div>
+        <div class="stat">
+          <div class="n">RMB 4M</div>
+          <div class="l">Loan volume<br>processed</div>
+        </div>
+        <div class="stat">
+          <div class="n">30%</div>
+          <div class="l">ROI improvement<br>proposed</div>
+        </div>
+        <div class="stat">
+          <div class="n">76.4</div>
+          <div class="l">WAM at<br>Melbourne</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="eyebrow">Education</div>
+
+      <div class="entry">
+        <div class="when">
+          Sep 2026 – Jun 2027
+          <span class="place">Hong Kong, China</span>
+        </div>
+        <div>
+          <h3>Master of Science in Marketing</h3>
+          <div class="org"><b>The University of Hong Kong</b> · HKU Business School</div>
+          <ul>
+            <li>Key modules: Digital Marketing Strategy, AI &amp; Online Markets, Python for Business Analytics.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">
+          Jul 2022 – Jun 2025
+          <span class="place">Melbourne, Australia</span>
+        </div>
+        <div>
+          <h3>Bachelor of Commerce</h3>
+          <div class="org"><b>The University of Melbourne</b> · Majors in Finance &amp; Marketing</div>
+          <div class="gpa"><b>76.375</b> weighted average mark</div>
+          <ul>
+            <li>Key modules: Derivative Securities, Investment, Business Decision Analysis, Quantitative Methods, Digital Marketing, Retailing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="eyebrow">Experience</div>
+
+      <div class="entry">
+        <div class="when">
+          Jun 2026 – Sep 2026
+          <span class="place">Remote · Hangzhou</span>
+        </div>
+        <div>
+          <h3>LOFTER Cross-Platform New-Media Promoter</h3>
+          <div class="org"><b>NetEase</b></div>
+          <ul>
+            <li>Operated multi-channel accounts across <b>Xiaohongshu, Douyin and LOFTER</b>, producing dozens of IP-oriented graphic and short-video posts.</li>
+            <li>Optimised covers, topics and hashtags against each platform's algorithm — generating multiple 100-like posts and <b>several 1,000-like viral pieces</b>.</li>
+            <li>Analysed content performance and iterated copywriting to grow ACG-community followers.</li>
+          </ul>
+          <div class="tags"><span>Content Strategy</span><span>Algorithm Optimisation</span><span>Community Growth</span></div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">
+          Jan 2025 – Feb 2025
+          <span class="place">Jiangxi, China</span>
+        </div>
+        <div>
+          <h3>Personal Banking Intern</h3>
+          <div class="org"><b>China Merchants Bank</b></div>
+          <ul>
+            <li>Delivered end-to-end account opening, deposit and product consultation for <b>100+ daily retail customers</b>, sustaining 95% satisfaction.</li>
+            <li>Reviewed income and cash-flow documents to assess borrower repayment capacity; processed loan applications worth <b>RMB 4 million</b> in total.</li>
+            <li>Managed foreign-exchange and cross-border remittance services, tracking rate movements for timing advice and upholding AML compliance screening.</li>
+          </ul>
+          <div class="tags"><span>Client Advisory</span><span>Credit Assessment</span><span>AML Compliance</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="eyebrow">Selected Projects</div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>ALDI — Retail New-Market Expansion Strategy</h3>
+          <span class="yr">Sep – Dec 2025</span>
+        </div>
+        <div class="sub">Project Leader · Strategy report &amp; stakeholder presentation</div>
+        <ul>
+          <li>Used <b>PEST and SWOT</b> analysis to diagnose ALDI's market position, then proposed four growth pillars: a membership system, a sustainable product line, Uber Eats omnichannel rollout, and VR shopping.</li>
+          <li>Led a <b>7,000-word strategy report</b> and a formal presentation to stakeholders.</li>
+        </ul>
+        <div class="outcome">
+          <div><div class="k">Role</div><div class="v">Project leader</div></div>
+          <div><div class="k">Proposed impact</div><div class="v">3-year, 30% ROI lift</div></div>
+          <div><div class="k">Result</div><div class="v">H1 High Distinction</div></div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>LORAJANE — Digital Marketing Plan</h3>
+          <span class="yr">Mar – Jun 2025</span>
+        </div>
+        <div class="sub">Project Leader · Australian sports brand</div>
+        <ul>
+          <li>Built a <b>6-month, USD 100K</b> digital marketing strategy: shortlisted 10+ sports KOLs for TikTok seeding and designed an Instagram "Green Movement" offline marathon campaign with interactive social mechanics.</li>
+          <li>Delivered a <b>5,000-word</b> English business report covering market research, KOL assessment, budget and ROI projection.</li>
+        </ul>
+        <div class="outcome">
+          <div><div class="k">Budget</div><div class="v">USD 100K / 6 months</div></div>
+          <div><div class="k">Projected</div><div class="v">20% revenue growth</div></div>
+          <div><div class="k">Result</div><div class="v">H1 High Distinction</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section id="activities">
+      <div class="eyebrow">Activities</div>
+
+      <div class="act">
+        <div>
+          <div class="t">University of Melbourne Chinese Culture Society</div>
+          <div class="d">Planned offline cultural-experience events and ran Xiaohongshu and Instagram accounts. Grew membership by 100+ international and 150+ Chinese students to boost cross-cultural exchange.</div>
+        </div>
+        <div class="w">2022 – 2025</div>
+      </div>
+
+      <div class="act">
+        <div>
+          <div class="t">Student Union · External Relations</div>
+          <div class="d">Secured RMB 10,000 in corporate sponsorship and executed campus promotion with cross-department coordination across multiple events.</div>
+        </div>
+        <div class="w">2019 – 2021</div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="eyebrow">Skills &amp; Languages</div>
+
+      <div class="skill-grid">
+        <div class="skill-cell">
+          <h4>Analytics &amp; Tools</h4>
+          <p><b>Python</b> · <b>SQL</b> · <b>R</b> · Stata · Excel · Tableau · Capital IQ · Bloomberg · Wind</p>
+        </div>
+        <div class="skill-cell">
+          <h4>Marketing</h4>
+          <p>Content strategy · KOL selection · Social platform algorithms · Campaign design · Market research · ROI modelling</p>
+        </div>
+        <div class="skill-cell">
+          <h4>Languages</h4>
+          <p><b>Mandarin</b> — native<br><b>English</b> — professional<br><b>Cantonese</b> — basic</p>
+        </div>
+        <div class="skill-cell">
+          <h4>Working Style</h4>
+          <p>Trend sensitivity · Creative problem-solving · Cross-functional teamwork · Fast learner</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Yutong Li</span>
+      <span>Hong Kong, China · <a href="mailto:584852271@qq.com">Get in touch</a></span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Scroll-spy for the left rail nav
+  const links = [...document.querySelectorAll('.nav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => s && spy.observe(s));
+</script>
+
+</body>
+</html>
